@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaAI - Premium AI SaaS Landing Page Template</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for modern minimal style -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6', // Violet
+                            600: '#7c3aed',
+                            950: '#090514',
+                        },
+                        dark: {
+                            bg: '#030712', // Ultra dark background
+                            card: '#0B0F19',
+                            border: '#1F2937'
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 8s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { transform: 'scale(1) translate(0px, 0px)', opacity: '0.3' },
+                            '50%': { transform: 'scale(1.1) translate(10px, -20px)', opacity: '0.5' },
+                            '100%': { transform: 'scale(1.0) translate(-10px, 10px)', opacity: '0.3' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Glowing & Glassmorphism Utilities */
+        .glass {
+            background: rgba(11, 15, 25, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 30%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-accent {
+            background: radial-gradient(circle, rgba(139,92,246,0.15) 0%, rgba(0,0,0,0) 70%);
+        }
+        /* Custom scrollbar for premium feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+<body class="bg-dark-bg text-gray-300 font-sans overflow-x-hidden antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Ambient Background Lighting / Glow Effects -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] pointer-events-none overflow-hidden z-0">
+        <div class="absolute top-[-10%] left-[10%] w-[350px] sm:w-[500px] h-[350px] sm:h-[500px] bg-brand-500 rounded-full blur-[120px] opacity-25 animate-glow"></div>
+        <div class="absolute top-[20%] right-[10%] w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-cyan-500 rounded-full blur-[130px] opacity-20 animate-glow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Floating Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-4 sm:px-6 lg:px-8 py-4" id="main-header">
+        <div class="max-w-7xl mx-auto glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-400 flex items-center justify-center text-white font-bold shadow-lg shadow-brand-500/20 transform group-hover:rotate-12 transition-transform duration-300">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <span class="font-display font-bold text-xl text-white tracking-tight">Nova<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-cyan-400">AI</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#features" class="text-sm text-gray-400 hover:text-white transition-colors">Özellikler</a>
+                <a href="#playground" class="text-sm text-gray-400 hover:text-white transition-colors">Oyun Alanı</a>
+                <a href="#pricing" class="text-sm text-gray-400 hover:text-white transition-colors">Fiyatlandırma</a>
+                <a href="#faq" class="text-sm text-gray-400 hover:text-white transition-colors">SSS</a>
+            </nav>
+
+            <!-- CTA Buttons -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="#pricing" class="text-sm font-medium text-gray-300 hover:text-white transition-colors">Giriş Yap</a>
+                <a href="#waitlist" class="px-5 py-2.5 rounded-xl text-sm font-medium bg-gradient-to-r from-brand-600 to-cyan-500 text-white hover:opacity-90 active:scale-95 shadow-md shadow-brand-500/10 hover:shadow-brand-500/20 transition-all duration-200">
+                    Ücretsiz Başla
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white focus:outline-none p-1.5 rounded-lg hover:bg-white/5" id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div class="hidden md:hidden mt-2 glass rounded-2xl p-4 flex-col gap-4 absolute left-4 right-4 animate-fade-in" id="mobile-menu">
+            <a href="#features" class="block py-2 text-gray-300 hover:text-white transition-colors" onclick="toggleMobileMenu()">Özellikler</a>
+            <a href="#playground" class="block py-2 text-gray-300 hover:text-white transition-colors" onclick="toggleMobileMenu()">Oyun Alanı</a>
+            <a href="#pricing" class="block py-2 text-gray-300 hover:text-white transition-colors" onclick="toggleMobileMenu()">Fiyatlandırma</a>
+            <a href="#faq" class="block py-2 text-gray-300 hover:text-white transition-colors" onclick="toggleMobileMenu()">SSS</a>
+            <hr class="border-white/10 my-1">
+            <div class="flex flex-col gap-3 pt-2">
+                <a href="#pricing" class="text-center py-2.5 rounded-xl border border-white/10 text-gray-300 hover:text-white text-sm" onclick="toggleMobileMenu()">Giriş Yap</a>
+                <a href="#waitlist" class="text-center py-2.5 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 text-white text-sm font-medium" onclick="toggleMobileMenu()">Ücretsiz Başla</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-36 pb-20 md:pt-48 md:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10">
+        <div class="text-center max-w-4xl mx-auto">
+            <!-- Badge Notification -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass border-brand-500/20 mb-6 animate-pulse-slow">
+                <span class="flex h-2 w-2 rounded-full bg-cyan-400"></span>
+                <span class="text-xs font-semibold text-brand-100 tracking-wide uppercase">YENİ: Nova v2.5 Modeli Yayında</span>
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight leading-none mb-8">
+                Fikirlerinizi <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-violet-400 to-cyan-400">Yapay Zekayla</span> Koda ve Görsele Dönüştürün
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                NovaAI, modern geliştiriciler ve içerik üreticileri için tasarlanmış, ultra hızlı kod üreten ve büyüleyici tasarımlar hazırlayan gelişmiş yapay zeka asistanıdır.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                <a href="#playground" class="w-full sm:w-auto px-8 py-4 rounded-xl font-medium bg-gradient-to-r from-brand-600 to-cyan-500 text-white shadow-xl shadow-brand-600/20 hover:shadow-brand-600/30 hover:opacity-95 transform hover:-translate-y-0.5 active:translate-y-0 transition-all duration-150 flex items-center justify-center gap-2">
+                    Canlı Demoyu Dene <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </a>
+                <a href="#features" class="w-full sm:w-auto px-8 py-4 rounded-xl font-medium glass text-white hover:bg-white/10 hover:border-white/20 transition-all duration-150 flex items-center justify-center gap-2">
+                    Nasıl Çalışır? <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <!-- Micro Metrics/Trust Icons -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto pt-8 border-t border-white/5">
+                <div class="text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">0.4sn</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mt-1">Yanıtlama Süresi</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">99.9%</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mt-1">Hizmet Süresi (Uptime)</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">10M+</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mt-1">Üretilen Kod Satırı</div>
+                </div>
+                <div class="text-center">
+                    <div class="font-display font-bold text-2xl sm:text-3xl text-white">4.9/5</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-widest mt-1">Kullanıcı Puanı</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive AI Sandbox Playground -->
+    <section id="playground" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+        <div class="absolute inset-0 glow-accent pointer-events-none rounded-3xl opacity-50"></div>
+        <div class="glass border-white/10 rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                <!-- Left Control Panel -->
+                <div class="lg:col-span-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-semibold mb-4">
+                        <i data-lucide="play" class="w-3.5 h-3.5"></i> CANLI OYUN ALANI
+                    </div>
+                    <h2 class="font-display font-bold text-3xl text-white tracking-tight mb-4">NovaAI Nasıl Çalışır? Hemen Görün.</h2>
+                    <p class="text-gray-400 mb-6">Sol taraftan hazır görev senaryolarından birini seçin ya da kendi fikrinizi simüle edin. Yapay zekanın sadece saniyeler içinde nasıl kod ürettiğini izleyin.</p>
+                    
+                    <!-- Sandbox Selection Buttons -->
+                    <div class="flex flex-col gap-3">
+                        <button onclick="runSandbox('code')" id="btn-sandbox-code" class="w-full text-left p-4 rounded-xl border border-brand-500 bg-brand-500/10 text-white flex items-center justify-between transition-all duration-150">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-brand-500/20 flex items-center justify-center text-brand-400">
+                                    <i data-lucide="code" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-sm">HTML/CSS Buton Kodu</div>
+                                    <div class="text-xs text-gray-400">Tailwind ile şık animasyonlu buton</div>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-brand-400"></i>
+                        </button>
+
+                        <button onclick="runSandbox('sql')" id="btn-sandbox-sql" class="w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 text-gray-300 hover:text-white hover:border-white/10 hover:bg-white/10 flex items-center justify-between transition-all duration-150">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400">
+                                    <i data-lucide="database" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-sm">Akıllı SQL Sorgusu</div>
+                                    <div class="text-xs text-gray-400">En çok satın alan müşterileri filtrele</div>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+                        </button>
+
+                        <button onclick="runSandbox('copy')" id="btn-sandbox-copy" class="w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 text-gray-300 hover:text-white hover:border-white/10 hover:bg-white/10 flex items-center justify-between transition-all duration-150">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400">
+                                    <i data-lucide="text-quote" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-sm">Ürün Pazarlama Kopya Metni</div>
+                                    <div class="text-xs text-gray-400">Dikkat çekici sosyal medya başlıkları</div>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Code/Result Terminal -->
+                <div class="lg:col-span-3">
+                    <div class="bg-[#050811] rounded-2xl border border-white/10 overflow-hidden shadow-2xl flex flex-col h-[400px]">
+                        <!-- Terminal Bar -->
+                        <div class="bg-[#0b0f19] px-4 py-3 border-b border-white/5 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+                                <span class="text-xs text-gray-500 font-mono ml-2">sandbox-terminal.js</span>
+                            </div>
+                            <!-- Status Indicator -->
+                            <div class="flex items-center gap-1.5" id="terminal-status">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span class="text-xs text-emerald-400 font-mono">Hazır</span>
+                            </div>
+                        </div>
+
+                        <!-- Code Body -->
+                        <div class="p-6 flex-1 overflow-auto font-mono text-sm leading-relaxed" id="terminal-body">
+                            <!-- Injected content will go here -->
+                        </div>
+
+                        <!-- Action bar -->
+                        <div class="p-3 bg-[#080c16] border-t border-white/5 flex items-center justify-between">
+                            <span class="text-xs text-gray-500 font-mono" id="sandbox-bytes">Dil: HTML / CSS</span>
+                            <button id="btn-copy-code" class="px-3 py-1.5 rounded-lg text-xs bg-white/5 hover:bg-white/10 text-white flex items-center gap-1.5 transition-all" onclick="copyTerminalCode()">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Kodu Kopyala
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-brand-400 text-xs font-bold tracking-widest uppercase block mb-3">MÜHENDİSLİK DETAYLARI</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">Tek Platform, Sınırsız Güç.</h2>
+            <p class="text-gray-400 mt-4 text-base sm:text-lg">Projenizin baştan sona tüm geliştirme süreçlerini yapay zeka entegrasyonuyla 10 kat daha hızlı yapın.</p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Feature Card 1 -->
+            <div class="group relative rounded-2xl glass p-8 transition-all duration-300 hover:-translate-y-1">
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-brand-500 to-indigo-500 rounded-b-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-400 mb-6 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                    <i data-lucide="zap" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Süper Hızlı Çalışma</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    0.4 saniyenin altındaki model yanıt verme süremiz sayesinde fikirlerinizin koda dönüşmesinde bekleme süresini unutun.
+                </p>
+            </div>
+
+            <!-- Feature Card 2 -->
+            <div class="group relative rounded-2xl glass p-8 transition-all duration-300 hover:-translate-y-1">
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-b-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:bg-cyan-500 group-hover:text-white transition-all duration-300">
+                    <i data-lucide="shield" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Güvenli ve Lisanslı</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Ürettiğimiz tüm kodlar ve tasarımlar MIT lisanslı ve telif hakkı korumalı olarak sadece size ait olacak şekilde teslim edilir.
+                </p>
+            </div>
+
+            <!-- Feature Card 3 -->
+            <div class="group relative rounded-2xl glass p-8 transition-all duration-300 hover:-translate-y-1">
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-cyan-500 to-pink-500 rounded-b-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-400 mb-6 group-hover:bg-pink-500 group-hover:text-white transition-all duration-300">
+                    <i data-lucide="git-branch" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Git/GitHub Entegrasyonu</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Projenizi doğrudan GitHub repolarınızla bağlayarak ürettiğiniz kodları otomatik olarak pull request (PR) oluşturacak şekilde ayarlayın.
+                </p>
+            </div>
+
+            <!-- Feature Card 4 -->
+            <div class="group relative rounded-2xl glass p-8 transition-all duration-300 hover:-translate-y-1">
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-pink-500 to-yellow-500 rounded-b-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-400 mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-all duration-300">
+                    <i data-lucide="eye" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Akıllı Önizleme (SEO/Sitemap)</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Tasarım çıktısının sadece masaüstünde değil, tüm mobil cihazlar ve arama motorlarında nasıl görüneceğini simüle eden SEO paneli.
+                </p>
+            </div>
+
+            <!-- Feature Card 5 -->
+            <div class="group relative rounded-2xl glass p-8 transition-all duration-300 hover:-translate-y-1">
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-yellow-500 to-emerald-500 rounded-b-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 mb-6 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300">
+                    <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Çoklu Dil Çeviri / Destek</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Yapay zekayla oluşturduğunuz ürün metinlerini veya kod açıklamalarını tek tıkla 50+ popüler dünya diline hatasızca dönüştürün.
+                </p>
+            </div>
+
+            <!-- Feature Card 6 -->
+            <div class="group relative rounded-2xl glass p-8 transition-all duration-300 hover:-translate-y-1">
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-emerald-500 to-brand-500 rounded-b-2xl transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
+                <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-400 mb-6 group-hover:bg-brand-500 group-hover:text-white transition-all duration-300">
+                    <i data-lucide="sparkles" class="w-6 h-6"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white mb-3">Gelişmiş AI Asistan (Chat)</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Projelerinizi geliştirirken yanınızda her an her soruya detaylı, teknik ve yapıcı cevaplar verebilen entegre bir yapay zeka uzmanı.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section with Monthly/Annual Toggle -->
+    <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-brand-400 text-xs font-bold tracking-widest uppercase block mb-3">FİYATLANDIRMA SÜRÜMLERİ</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">Kullandığınız Kadar Şeffaf Ödeme</h2>
+            
+            <!-- Plan Toggle Buttons -->
+            <div class="inline-flex items-center gap-2 p-1 bg-[#0B0F19] border border-white/5 rounded-full mt-8">
+                <button onclick="togglePricing('monthly')" id="btn-pricing-monthly" class="px-5 py-2 rounded-full text-xs font-semibold bg-brand-500 text-white transition-all duration-200">
+                    Aylık Ödeme
+                </button>
+                <button onclick="togglePricing('yearly')" id="btn-pricing-yearly" class="px-5 py-2 rounded-full text-xs font-semibold text-gray-400 hover:text-white transition-all duration-200">
+                    Yıllık Ödeme <span class="text-emerald-400 ml-1 text-[10px] font-bold uppercase tracking-wider">%20 İNDİRİM</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pricing Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch max-w-6xl mx-auto">
+            <!-- Free Plan -->
+            <div class="glass border-white/5 rounded-2xl p-8 flex flex-col justify-between transition-transform hover:-translate-y-1 duration-200">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Başlangıç (Hobi)</h3>
+                    <p class="text-xs text-gray-400 mb-6">Yapay zekanın gücünü denemek isteyen bireysel hobici geliştiriciler için.</p>
+                    <div class="mb-6 flex items-baseline">
+                        <span class="font-display font-bold text-4xl text-white" id="price-starter">$0</span>
+                        <span class="text-xs text-gray-400 ml-2" id="price-starter-period">/ Aylık</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Aylık 1,000 kredi limiti</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Standart yanılma süresi (1.2sn)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-400">
+                            <i data-lucide="x" class="w-4 h-4 text-gray-600 shrink-0 mt-0.5"></i>
+                            <span class="line-through">GitHub entegrasyonu</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-400">
+                            <i data-lucide="x" class="w-4 h-4 text-gray-600 shrink-0 mt-0.5"></i>
+                            <span class="line-through">Takım yönetimi / Workspace</span>
+                        </li>
+                    </ul>
+                </div>
+                <button class="w-full py-3 rounded-xl border border-white/10 hover:border-white/20 text-sm font-semibold text-white transition-all bg-white/5 hover:bg-white/10" onclick="showNotification('Tebrikler! Ücretsiz plana kaydolma aşamasına yönlendiriliyorsunuz.')">
+                    Ücretsiz Başla
+                </button>
+            </div>
+
+            <!-- Pro Plan (Most Popular) -->
+            <div class="glass border-brand-500/50 rounded-2xl p-8 flex flex-col justify-between relative transition-transform hover:-translate-y-1 duration-200 shadow-xl shadow-brand-500/10">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-gradient-to-r from-brand-600 to-cyan-500 text-white text-[10px] font-bold uppercase tracking-wider rounded-full">
+                    EN ÇOK TERCİH EDİLEN
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Pro Sürüm</h3>
+                    <p class="text-xs text-gray-400 mb-6">Projelerini tam hızda geliştirip yayınlamak isteyen profesyonel yazılımcılar.</p>
+                    <div class="mb-6 flex items-baseline">
+                        <span class="font-display font-bold text-4xl text-white" id="price-pro">$29</span>
+                        <span class="text-xs text-gray-400 ml-2" id="price-pro-period">/ Aylık</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Sınırsız kredi limiti (Adil kullanım)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Ultra hızlı yanıt süresi (0.4sn)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Detaylı GitHub PR Entegrasyonu</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Haftalık öncelikli canlı destek hattı</span>
+                        </li>
+                    </ul>
+                </div>
+                <button class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 text-sm font-semibold text-white shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transition-all hover:opacity-90" onclick="showNotification('Yönlendiriliyorsunuz! Nova Pro paketinin tüm ayrıcalıklarına erişmek üzeresiniz.')">
+                    Hemen Satın Al (7 Gün Deneme)
+                </button>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="glass border-white/5 rounded-2xl p-8 flex flex-col justify-between transition-transform hover:-translate-y-1 duration-200">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-white mb-2">Kurumsal (Enterprise)</h3>
+                    <p class="text-xs text-gray-400 mb-6">Büyük ölçekli ekipler, ajanslar ve özel veri güvenliği ihtiyacı duyan şirketler.</p>
+                    <div class="mb-6 flex items-baseline">
+                        <span class="font-display font-bold text-4xl text-white" id="price-enterprise">$99</span>
+                        <span class="text-xs text-gray-400 ml-2" id="price-enterprise-period">/ Aylık</span>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Sınırsız kullanıcı & workspace alanı</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Özel sunucu barındırma (Dedicated Node)</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>Özel SLA, %99.99 çalışma garantisi</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-sm text-gray-300">
+                            <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                            <span>7/24 Telefon ve Slack üzerinden destek</span>
+                        </li>
+                    </ul>
+                </div>
+                <button class="w-full py-3 rounded-xl border border-white/10 hover:border-white/20 text-sm font-semibold text-white transition-all bg-white/5 hover:bg-white/10" onclick="showNotification('Satış ekibimizle görüşmek üzere yönlendiriliyorsunuz.')">
+                    Bizimle İletişime Geçin
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials / Wall of Love -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="font-display font-bold text-3xl text-white tracking-tight">Kullanıcılarımız Ne Diyor?</h2>
+            <p class="text-gray-400 mt-3">Tüm dünyadan yüzlerce geliştiricinin günlük iş akışını nasıl değiştirdik?</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Review 1 -->
+            <div class="glass p-6 rounded-2xl border-white/5 flex flex-col justify-between">
+                <p class="text-gray-300 text-sm italic leading-relaxed mb-6">
+                    "Web projelerimde eskiden saatlerce CSS tasarlamakla vakit harcardım. NovaAI sayesinde sadece aklımdaki yapıyı yazıyorum, o bana mükemmel şekilde çalışan Tailwind yapısını çıkarıyor. Şaka gibi!"
+                </p>
+                <div class="flex items-center gap-3">
+                    <img src="https://placehold.co/40x40/8b5cf6/ffffff?text=ME" alt="Mert Erkan" class="w-10 h-10 rounded-full border border-white/10" onerror="this.src='https://placehold.co/40x40/333/fff?text=ME'">
+                    <div>
+                        <div class="font-semibold text-xs text-white">Mert Erkan</div>
+                        <div class="text-[10px] text-gray-500">Full Stack Developer, SaaS Builder</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="glass p-6 rounded-2xl border-white/5 flex flex-col justify-between">
+                <p class="text-gray-300 text-sm italic leading-relaxed mb-6">
+                    "AI asistan özelliğinin sorguları yanıtlama hızı inanılmaz. Kod hatalarımı bulurken GitHub ile tam entegre çalışması ve direkt PR açması her sabah en az 2 saat kazanmamı sağlıyor."
+                </p>
+                <div class="flex items-center gap-3">
+                    <img src="https://placehold.co/40x40/0ea5e9/ffffff?text=SB" alt="Selim Başar" class="w-10 h-10 rounded-full border border-white/10" onerror="this.src='https://placehold.co/40x40/333/fff?text=SB'">
+                    <div>
+                        <div class="font-semibold text-xs text-white">Selim Başar</div>
+                        <div class="text-[10px] text-gray-500">Tech Lead, Novasoft Inc.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="glass p-6 rounded-2xl border-white/5 flex flex-col justify-between">
+                <p class="text-gray-300 text-sm italic leading-relaxed mb-6">
+                    "Hem tasarım kalitesi hem de kod performansı inanılmaz derecede yüksek. Alıp doğrudan Gumroad üzerinde template olarak satabileceğiniz derecede harika bir yapı."
+                </p>
+                <div class="flex items-center gap-3">
+                    <img src="https://placehold.co/40x40/ec4899/ffffff?text=DA" alt="Derin Akın" class="w-10 h-10 rounded-full border border-white/10" onerror="this.src='https://placehold.co/40x40/333/fff?text=DA'">
+                    <div>
+                        <div class="font-semibold text-xs text-white">Derin Akın</div>
+                        <div class="text-[10px] text-gray-500">Freelance Designer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto relative z-10">
+        <div class="text-center mb-12">
+            <h2 class="font-display font-bold text-3xl text-white tracking-tight">Sıkça Sorulan Sorular</h2>
+            <p class="text-gray-400 mt-2">Aklınıza takılan soruların yanıtları burada.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- FAQ Item 1 -->
+            <div class="glass border-white/5 rounded-xl overflow-hidden transition-all duration-200">
+                <button onclick="toggleFaq(1)" class="w-full text-left p-5 flex items-center justify-between font-semibold text-white hover:bg-white/5 transition-colors">
+                    <span>NovaAI'ın ürettiği kodların mülkiyeti kime aittir?</span>
+                    <i data-lucide="chevron-down" id="faq-icon-1" class="w-4 h-4 text-gray-400 transition-transform duration-200"></i>
+                </button>
+                <div id="faq-content-1" class="hidden px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                    NovaAI tarafından üretilen tüm kodlar, algoritmalar ve görsel tasarımlar tamamen size aittir. Bunları ister kişisel projelerinizde ister ticari SaaS projelerinizde mülkiyet sorunu olmadan kullanabilirsiniz. Herhangi bir telif hakkı talebinde bulunmayız.
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="glass border-white/5 rounded-xl overflow-hidden transition-all duration-200">
+                <button onclick="toggleFaq(2)" class="w-full text-left p-5 flex items-center justify-between font-semibold text-white hover:bg-white/5 transition-colors">
+                    <span>Ücretsiz deneme sürümünde kredi kartı gerekiyor mu?</span>
+                    <i data-lucide="chevron-down" id="faq-icon-2" class="w-4 h-4 text-gray-400 transition-transform duration-200"></i>
+                </button>
+                <div id="faq-content-2" class="hidden px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                    Hayır. Başlangıç (Hobi) paketimiz tamamen ücretsizdir ve herhangi bir kredi kartı bilgisi tanımlamanız gerekmez. Üyelik oluşturarak anında aylık 1,000 kredi kotası ile kullanmaya başlayabilirsiniz.
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="glass border-white/5 rounded-xl overflow-hidden transition-all duration-200">
+                <button onclick="toggleFaq(3)" class="w-full text-left p-5 flex items-center justify-between font-semibold text-white hover:bg-white/5 transition-colors">
+                    <span>Yıllık planı seçtiğimde indirim nasıl uygulanır?</span>
+                    <i data-lucide="chevron-down" id="faq-icon-3" class="w-4 h-4 text-gray-400 transition-transform duration-200"></i>
+                </button>
+                <div id="faq-content-3" class="hidden px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                    Yıllık planları tercih ettiğinizde toplam tutar üzerinden net %20 indirim uygulanır. Yıllık abonelik ödemeleri tek seferde tahsil edilir ve bir sonraki yıl yenilenene kadar ekstra bir ödeme yapmanız gerekmez.
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="glass border-white/5 rounded-xl overflow-hidden transition-all duration-200">
+                <button onclick="toggleFaq(4)" class="w-full text-left p-5 flex items-center justify-between font-semibold text-white hover:bg-white/5 transition-colors">
+                    <span>GitHub dışındaki araçlarla da entegre olabilir miyim?</span>
+                    <i data-lucide="chevron-down" id="faq-icon-4" class="w-4 h-4 text-gray-400 transition-transform duration-200"></i>
+                </button>
+                <div id="faq-content-4" class="hidden px-5 pb-5 text-sm text-gray-400 leading-relaxed border-t border-white/5 pt-3">
+                    Evet. NovaAI; GitHub'ın yanı sıra GitLab, Slack, Discord ve Figma gibi geliştirici ekiplerinin günlük olarak kullandığı en popüler 20'den fazla araçla tam API entegrasyonu sunar.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Waitlist Section -->
+    <section id="waitlist" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto relative z-10">
+        <div class="glass border-brand-500/30 rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+            <div class="absolute inset-0 glow-accent pointer-events-none opacity-40"></div>
+            
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight mb-4">Erken Erişim Avantajını Yakalayın</h2>
+            <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto mb-8">
+                Hemen bültenimize abone olun veya beta bekleme listesine katılın. İlk 500 kişiye özel sürpriz hediye kredileri e-posta adresinize gönderelim.
+            </p>
+
+            <!-- Working Waitlist Form -->
+            <form onsubmit="handleWaitlist(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" id="waitlist-email" placeholder="E-posta adresinizi girin..." required class="flex-1 px-5 py-3.5 rounded-xl bg-dark-bg border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm transition-all">
+                <button type="submit" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-cyan-500 hover:opacity-95 text-white font-medium text-sm transition-all active:scale-95 flex items-center justify-center gap-2">
+                    Kayıt Ol <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-[#02050c] py-12 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <!-- Footer Info -->
+            <div class="md:col-span-1">
+                <a href="#" class="flex items-center gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-brand-600 to-cyan-400 flex items-center justify-center text-white font-bold">
+                        <i data-lucide="cpu" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-display font-bold text-lg text-white">Nova<span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-cyan-400">AI</span></span>
+                </a>
+                <p class="text-xs text-gray-500 leading-relaxed mb-6">
+                    Fikirlerinizi saniyeler içinde gerçeğe dönüştürmek için dünyanın en gelişmiş kod asistanı.
+                </p>
+                <!-- Social Icons -->
+                <div class="flex items-center gap-4 text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="github" class="w-4 h-4"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="chrome" class="w-4 h-4"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                </div>
+            </div>
+
+            <!-- Footer Links Columns -->
+            <div>
+                <h4 class="font-display font-semibold text-sm text-white mb-4">Ürünler</h4>
+                <ul class="space-y-2.5 text-xs text-gray-500">
+                    <li><a href="#features" class="hover:text-white transition-colors">Yapay Zeka Kodlama</a></li>
+                    <li><a href="#features" class="hover:text-white transition-colors">Görsel Tasarım Altyapısı</a></li>
+                    <li><a href="#playground" class="hover:text-white transition-colors">Canlı Editör</a></li>
+                    <li><a href="#pricing" class="hover:text-white transition-colors">Fiyat Planları</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-display font-semibold text-sm text-white mb-4">Kaynaklar</h4>
+                <ul class="space-y-2.5 text-xs text-gray-500">
+                    <li><a href="#" class="hover:text-white transition-colors">Dökümantasyon (Docs)</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">API Entegrasyonları</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Blog Yazıları</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Topluluk Forumu</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-display font-semibold text-sm text-white mb-4">Şirket</h4>
+                <ul class="space-y-2.5 text-xs text-gray-500">
+                    <li><a href="#" class="hover:text-white transition-colors">Hakkımızda</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Kariyer (İş İlanları)</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Güvenlik ve Gizlilik</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">İletişim Formu</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-600 gap-4">
+            <p>© 2026 NovaAI Technologies. Tüm hakları saklıdır.</p>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">Kullanım Şartları</a>
+                <a href="#" class="hover:text-white transition-colors">Gizlilik Sözleşmesi</a>
+                <a href="#" class="hover:text-white transition-colors">Çerez Politikası</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Template Notification Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+    <!-- 🌟 HIDDEN GUMROAD BUYER PREMIUM VALUE ADD: Customizer Side Panel -->
+    <div id="customizer" class="fixed top-24 right-4 z-40 glass border-white/10 rounded-2xl p-4 shadow-2xl transition-all duration-300 translate-x-80" style="width: 280px;">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2 mb-3">
+            <h5 class="font-display font-bold text-xs text-white uppercase tracking-wider flex items-center gap-1.5">
+                <i data-lucide="settings" class="w-3.5 h-3.5 animate-spin"></i> Geliştirici Paneli
+            </h5>
+            <button onclick="toggleCustomizer()" class="text-gray-400 hover:text-white transition-colors">
+                <i data-lucide="chevrons-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+        <p class="text-[10px] text-gray-400 mb-4 leading-relaxed">
+            Bu panel Gumroad müşterinize mükemmel bir değer sunar. Sayfa renk vurgularını anlık değiştirebilirsiniz.
+        </p>
+        
+        <!-- Theme Accents -->
+        <div class="space-y-3 mb-4">
+            <span class="text-[10px] font-semibold text-gray-400 block uppercase">Tema Renk Vurgusu</span>
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="changeAccent('purple')" class="px-2 py-1.5 rounded-lg bg-brand-500/10 border border-brand-500 text-brand-400 text-[10px] font-semibold flex items-center justify-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span> Mor
+                </button>
+                <button onclick="changeAccent('blue')" class="px-2 py-1.5 rounded-lg bg-cyan-500/10 border border-transparent text-cyan-400 text-[10px] font-semibold flex items-center justify-center gap-1 hover:border-cyan-500 transition-all">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> Mavi
+                </button>
+                <button onclick="changeAccent('emerald')" class="px-2 py-1.5 rounded-lg bg-emerald-500/10 border border-transparent text-emerald-400 text-[10px] font-semibold flex items-center justify-center gap-1 hover:border-emerald-500 transition-all">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Yeşil
+                </button>
+            </div>
+        </div>
+
+        <button onclick="copyTemplateSource()" class="w-full py-2 bg-white/5 hover:bg-white/10 text-[11px] text-white font-semibold rounded-lg border border-white/10 transition-all flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sayfa Kodunu Kopyala
+        </button>
+    </div>
+
+    <!-- Toggle Customizer Floating Button -->
+    <button onclick="toggleCustomizer()" class="fixed top-24 right-0 z-40 bg-gradient-to-l from-brand-600 to-cyan-500 hover:opacity-95 text-white pl-4 pr-3 py-3 rounded-l-xl shadow-xl transition-transform hover:-translate-x-1 flex items-center gap-1.5">
+        <i data-lucide="settings" class="w-4 h-4 animate-spin"></i>
+        <span class="text-xs font-bold tracking-wider uppercase writing-mode-vertical">Renk Ayarı</span>
+    </button>
+
+
+    <!-- JS Functionality -->
+    <script>
+        // Initialize Lucide Icons
+        window.onload = function () {
+            lucide.createIcons();
+            // Start default sandbox code typing demo
+            runSandbox('code');
+            showNotification('NovaAI Hoş Geldiniz! Tema Özelleştirici paneli sağ taraftadır.', 'info');
+        }
+
+        // Header Scrolling Dynamic Styling
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 30) {
+                header.querySelector('.glass').classList.remove('py-3');
+                header.querySelector('.glass').classList.add('py-2', 'shadow-2xl');
+            } else {
+                header.querySelector('.glass').classList.remove('py-2', 'shadow-2xl');
+                header.querySelector('.glass').classList.add('py-3');
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            const isOpen = !mobileMenu.classList.contains('hidden');
+            if (isOpen) {
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        }
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+
+        // UI Toast Notification Helper (No alerts allowed!)
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `glass p-4 rounded-xl border border-white/10 shadow-2xl pointer-events-auto flex items-start gap-3 animate-slide-in transition-all duration-300`;
+            
+            let colorClass = 'text-brand-400';
+            let iconName = 'sparkles';
+            if (type === 'error') { colorClass = 'text-red-400'; iconName = 'alert-triangle'; }
+            else if (type === 'info') { colorClass = 'text-cyan-400'; iconName = 'info'; }
+
+            toast.innerHTML = `
+                <div class="${colorClass} shrink-0 mt-0.5">
+                    <i data-lucide="${iconName}" class="w-5 h-5"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="text-xs text-white font-medium">${message}</p>
+                </div>
+                <button class="text-gray-500 hover:text-white shrink-0 ml-1" onclick="this.parentElement.remove()">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+            
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // Interactive AI Demo / Sandbox Simulator
+        let activeSandboxType = '';
+        let typingTimeout;
+
+        const mockPayloads = {
+            code: {
+                lang: "HTML / Tailwind CSS",
+                bytes: "482 Bytes",
+                code: `<!-- NovaAI Tarafından Oluşturuldu -->
+<button class="relative px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-semibold shadow-lg shadow-violet-500/20 hover:shadow-violet-500/35 overflow-hidden group transition-all duration-300 active:scale-95">
+  <span class="relative z-10 flex items-center gap-2">
+     Başlayın <i class="fas fa-rocket text-xs"></i>
+  </span>
+  <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+</button>`
+            },
+            sql: {
+                lang: "PostgreSQL",
+                bytes: "312 Bytes",
+                code: `-- Akıllı Alışveriş Filtreleme Sorgusu
+SELECT 
+    c.customer_id,
+    c.full_name,
+    COUNT(o.id) as total_orders,
+    SUM(o.amount) as customer_value
+FROM customers c
+INNER JOIN orders o ON c.id = o.customer_id
+WHERE o.status = 'Completed' AND o.created_at >= NOW() - INTERVAL '30 days'
+GROUP BY c.customer_id, c.full_name
+ORDER BY customer_value DESC
+LIMIT 10;`
+            },
+            copy: {
+                lang: "Pazarlama Metni / Başlıklar",
+                bytes: "244 Bytes",
+                code: `💡 Yaratıcı Sosyal Medya Başlıkları:
+
+Fikir-1: "Karmaşık kodlara elveda deyin. NovaAI ile aklınızdaki tasarımı sadece yazarak kodlayın!"
+Fikir-2: "Zaman nakittir. Yazılım geliştirme sürecinizi yapay zeka ile 10 kat hızlandırın."
+Fikir-3: "Tek tıkla hata tespiti ve anında GitHub PR desteği. Mühendisliğin geleceği burada."`
+            }
+        };
+
+        function runSandbox(type) {
+            if (activeSandboxType === type) return;
+            activeSandboxType = type;
+
+            // Clear previous typing
+            clearTimeout(typingTimeout);
+
+            // Toggle active styles on buttons
+            ['code', 'sql', 'copy'].forEach(t => {
+                const btn = document.getElementById(`btn-sandbox-${t}`);
+                if (t === type) {
+                    btn.className = "w-full text-left p-4 rounded-xl border border-brand-500 bg-brand-500/10 text-white flex items-center justify-between transition-all duration-150";
+                } else {
+                    btn.className = "w-full text-left p-4 rounded-xl border border-white/5 bg-white/5 text-gray-300 hover:text-white hover:border-white/10 hover:bg-white/10 flex items-center justify-between transition-all duration-150";
+                }
+            });
+
+            // Update details
+            document.getElementById('sandbox-bytes').innerText = `Dil: ${mockPayloads[type].lang} (${mockPayloads[type].bytes})`;
+
+            // Simulate typing loader
+            const statusIndicator = document.getElementById('terminal-status');
+            statusIndicator.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+                <span class="text-xs text-yellow-500 font-mono">Düşünülüyor...</span>
+            `;
+
+            const terminalBody = document.getElementById('terminal-body');
+            terminalBody.innerHTML = `<span class="text-gray-500 italic">Yapay zeka asistanı işlem yapıyor...</span>`;
+
+            setTimeout(() => {
+                statusIndicator.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                    <span class="text-xs text-blue-400 font-mono">Yazılıyor...</span>
+                `;
+                terminalBody.innerHTML = '';
+                typeCode(mockPayloads[type].code, 0, terminalBody, statusIndicator);
+            }, 1000);
+        }
+
+        function typeCode(text, index, container, status) {
+            if (index < text.length) {
+                const char = text.charAt(index);
+                if (char === '<') {
+                    // Quick inject tags safely to prevent broken rendering halfway through
+                    const nextTagEnd = text.indexOf('>', index);
+                    if (nextTagEnd !== -1) {
+                        container.innerHTML += text.substring(index, nextTagEnd + 1);
+                        index = nextTagEnd + 1;
+                    }
+                } else {
+                    container.innerText += char;
+                    index++;
+                }
+                
+                // Fast auto scrolling
+                container.scrollTop = container.scrollHeight;
+                
+                typingTimeout = setTimeout(() => {
+                    typeCode(text, index, container, status);
+                }, 8); // Speed of typing
+            } else {
+                // Done Typing
+                status.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span class="text-xs text-emerald-400 font-mono">Hazır</span>
+                `;
+                showNotification('AI üretimi başarıyla tamamlandı!');
+            }
+        }
+
+        function copyTerminalCode() {
+            const terminalBody = document.getElementById('terminal-body');
+            const codeText = terminalBody.innerText;
+            
+            // Clipboard Copy Guardrail Compliance
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = codeText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            
+            showNotification('Kod başarıyla kopyalandı! Projenize yapıştırabilirsiniz.');
+        }
+
+        // Pricing Toggle Logic
+        function togglePricing(period) {
+            const btnMonthly = document.getElementById('btn-pricing-monthly');
+            const btnYearly = document.getElementById('btn-pricing-yearly');
+            
+            const starter = document.getElementById('price-starter');
+            const pro = document.getElementById('price-pro');
+            const enterprise = document.getElementById('price-enterprise');
+
+            const starterPeriod = document.getElementById('price-starter-period');
+            const proPeriod = document.getElementById('price-pro-period');
+            const enterprisePeriod = document.getElementById('price-enterprise-period');
+
+            if (period === 'monthly') {
+                btnMonthly.className = "px-5 py-2 rounded-full text-xs font-semibold bg-brand-500 text-white transition-all duration-200";
+                btnYearly.className = "px-5 py-2 rounded-full text-xs font-semibold text-gray-400 hover:text-white transition-all duration-200";
+                
+                starter.innerText = "$0";
+                pro.innerText = "$29";
+                enterprise.innerText = "$99";
+
+                starterPeriod.innerText = "/ Aylık";
+                proPeriod.innerText = "/ Aylık";
+                enterprisePeriod.innerText = "/ Aylık";
+            } else {
+                btnMonthly.className = "px-5 py-2 rounded-full text-xs font-semibold text-gray-400 hover:text-white transition-all duration-200";
+                btnYearly.className = "px-5 py-2 rounded-full text-xs font-semibold bg-brand-500 text-white transition-all duration-200";
+
+                starter.innerText = "$0";
+                pro.innerText = "$23"; // 20% Discount roughly
+                enterprise.innerText = "$79";
+
+                starterPeriod.innerText = "/ Aylık (Yıllık)";
+                proPeriod.innerText = "/ Aylık (Yıllık)";
+                enterprisePeriod.innerText = "/ Aylık (Yıllık)";
+            }
+        }
+
+        // Accordion FAQ Toggle logic
+        function toggleFaq(id) {
+            const content = document.getElementById(`faq-content-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            
+            const isHidden = content.classList.contains('hidden');
+            
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.style.transform = "rotate(180deg)";
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = "rotate(0deg)";
+            }
+        }
+
+        // Waitlist Handle Submit
+        function handleWaitlist(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('waitlist-email');
+            const emailValue = emailInput.value.trim();
+            
+            if (emailValue) {
+                showNotification(`Harika! ${emailValue} adresiyle bekleme listesine başarıyla katıldınız. Giriş hediyeniz posta kutunuzda.`, 'success');
+                emailInput.value = '';
+            }
+        }
+
+        // Customizer Side Panel Toggle
+        function toggleCustomizer() {
+            const panel = document.getElementById('customizer');
+            panel.classList.toggle('translate-x-80');
+        }
+
+        // Change Primary Theme Accents Dynamic Tailwinds Configs
+        function changeAccent(color) {
+            // Update customizer active button styling
+            const colors = {
+                purple: {
+                    hex: '#8b5cf6',
+                    glow: 'rgba(139,92,246,0.15)',
+                    text: 'text-brand-400'
+                },
+                blue: {
+                    hex: '#0ea5e9',
+                    glow: 'rgba(14,165,233,0.15)',
+                    text: 'text-cyan-400'
+                },
+                emerald: {
+                    hex: '#10b981',
+                    glow: 'rgba(16,185,129,0.15)',
+                    text: 'text-emerald-400'
+                }
+            };
+
+            const chosen = colors[color];
+            
+            // Re-compile Tailwind accent dynamic values
+            tailwind.config.theme.extend.colors.brand[500] = chosen.hex;
+            tailwind.config.theme.extend.colors.brand[600] = color === 'purple' ? '#7c3aed' : (color === 'blue' ? '#0284c7' : '#059669');
+            
+            // Dynamic visual changes
+            document.querySelectorAll('.text-transparent').forEach(el => {
+                if (color === 'blue') {
+                    el.className = "text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400";
+                } else if (color === 'emerald') {
+                    el.className = "text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400";
+                } else {
+                    el.className = "text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-violet-400 to-cyan-400";
+                }
+            });
+
+            // Re-apply styles
+            showNotification(`Tema rengi başarıyla ${color.toUpperCase()} olarak güncellendi!`);
+        }
+
+        // Copy source template for direct use (Gumroad seller perk)
+        function copyTemplateSource() {
+            const pageMarkup = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = pageMarkup;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextarea);
+            
+            showNotification('Mükemmel! Tam sayfa kaynak kodu panoya kopyalandı.');
+        }
+    </script>
+</body>
+</html>

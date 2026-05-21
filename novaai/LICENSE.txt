@@ -1,0 +1,21 @@
+PRODUCT LICENSE AGREEMENT
+
+Bu sözleşme, NovaAI SaaS Landing Page şablonunu satın alan kişi (Kullanıcı) ile şablon üreticisi arasındadır. Bu ürünü satın alarak aşağıdaki şartları kabul etmiş sayılırsınız:
+
+
+KABUL EDİLEN KULLANIM KOŞULLARI (Yapabilecekleriniz):
+
+• Bu şablonu kendi kişisel veya ticari projelerinizde (SaaS projeleri dahil) istediğiniz gibi düzenleyebilir, değiştirebilir ve kullanabilirsiniz.
+
+• Şablonu kullanarak oluşturduğunuz web sitelerini kendi alan adınızda (domain) canlıya alabilir ve bu site üzerinden para kazanabilirsiniz.
+
+• Tek bir satın alımla, şablonu sınırsız sayıda kendi projenizde kullanabilirsiniz.
+
+
+YASAKLANMIŞ KULLANIM KOŞULLARI (Yapamayacaklarınız):
+
+• Bu şablonun kaynak kodlarını (index.html, CSS veya JS yapılarını) doğrudan,değiştirerek veya bir paket halinde başka platformlarda (Gumroad, ThemeForest,kendi siteniz vb.) şablon/tema olarak tekrar satamaz veya ücretsiz dağıtamazsınız.
+
+• Lisans hakları üçüncü şahıslara devredilemez veya kiralanamaz.
+
+Herhangi bir lisans ihlali durumunda yasal süreç başlatma hakkı saklıdır. Anlayışınız ve emeğe saygınız için teşekkür ederiz.
